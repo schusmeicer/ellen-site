@@ -3,283 +3,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ellen Barbosa Schunemann (@ellenbarbosaschunemann)</title>
-<meta name="description" content="Traduzindo a contabilidade para MEI e ME. Cálculos trabalhistas e declaração do imposto de renda. Osasco-SP.">
-<link rel="icon" href="data:,">
+<title>Ellen Barbosa Schunemann | Contabilidade para MEI, ME e CLT</title>
+<meta name="description" content="Contabilidade para MEI e ME, cálculos trabalhistas e declaração do imposto de renda. Atendimento em Osasco-SP.">
 <style>
   :root {
-    --bg: #fafafa;
-    --card: #ffffff;
-    --text: #262626;
-    --muted: #737373;
-    --border: #dbdbdb;
-    --accent: #0866c8;
-    --radius: 12px;
+    --ink: #1d2433;
+    --ink-soft: #4a5468;
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --brand: #1f5f5b;
+    --brand-dark: #164744;
+    --gold: #c9913d;
+    --gold-ink: #8a5a14; /* dourado para texto: 5.3:1+ sobre paper e branco (AA) */
+    --line: #e3e0d7;
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
   }
-  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
   header {
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(247,245,240,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  .nav {
-    max-width: 935px;
-    margin: 0 auto;
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo { font-weight: 700; font-size: 1.1rem; }
-  .nav-links { display: flex; gap: 18px; font-size: .9rem; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
-  main { max-width: 935px; margin: 0 auto; padding: 30px 20px 60px; }
-  .profile {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 40px;
-    align-items: start;
-    margin-bottom: 40px;
-  }
-  .avatar {
-    width: 150px; height: 150px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 3rem; font-weight: 700;
-    border: 3px solid var(--card);
-    box-shadow: 0 0 0 1px var(--border);
-  }
-  .username-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
-  .username { font-size: 1.6rem; font-weight: 300; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .brand { font-weight: 700; color: var(--brand); text-decoration: none; letter-spacing: .01em; }
+  .brand small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .78rem; }
+  .nav-links { display: flex; gap: 26px; font-size: .95rem; }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--brand); }
+  .nav-links a.btn, .nav-links a.btn:hover { color: var(--white); }
+
+  /* Buttons */
   .btn {
-    padding: 6px 16px;
-    border-radius: 8px;
-    font-size: .9rem;
-    font-weight: 600;
-    border: 1px solid var(--border);
-    background: var(--card);
-    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 22px; border-radius: 10px;
+    font-weight: 600; font-size: .98rem; text-decoration: none;
+    border: 2px solid var(--brand); background: var(--brand); color: var(--white);
+    transition: background .2s, transform .2s;
   }
-  .btn:hover { background: #efefef; }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn.primary:hover { background: #0755a8; border-color: #0755a8; }
-  .stats { display: flex; gap: 32px; margin-bottom: 18px; font-size: 1rem; }
-  .stats b { font-weight: 600; }
-  .bio-name { font-weight: 600; margin-bottom: 4px; }
-  .bio { white-space: pre-line; font-size: .95rem; }
-  .bio-location { color: var(--muted); font-size: .9rem; margin-top: 4px; }
-  .services {
-    margin-top: 14px;
-    display: flex; flex-wrap: wrap; gap: 8px;
+  .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--brand); }
+  .btn.ghost:hover { background: var(--brand); color: var(--white); }
+
+  /* Hero */
+  .hero { padding: 84px 0 72px; }
+  .eyebrow {
+    display: inline-block; font-size: .82rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gold-ink); margin-bottom: 14px;
   }
-  .tag {
-    background: #efefef;
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: .8rem;
+  h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); line-height: 1.12; letter-spacing: -.01em; max-width: 18ch; }
+  .lead { font-size: 1.12rem; color: var(--ink-soft); margin: 20px 0 30px; max-width: 56ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 22px; font-size: .9rem; color: var(--ink-soft); }
+
+  /* Sections */
+  h1, h2 { text-wrap: balance; }
+  .lead, .sub { text-wrap: pretty; }
+  section { padding: 72px 0; }
+  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 12px; }
+  .sub { color: var(--ink-soft); max-width: 60ch; margin-bottom: 38px; }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px 26px; display: flex; flex-direction: column; gap: 10px;
   }
-  .cta {
-    margin-top: 16px;
-    display: inline-block;
-    background: var(--accent);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: .9rem;
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 12px; background: #e6f0ef; color: var(--brand);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 6px;
   }
-  .cta:hover { opacity: .9; }
-  .tabs {
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: center;
-    gap: 48px;
-    font-size: .8rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-top: 14px;
-    margin-bottom: 20px;
+  .card h3 { font-size: 1.1rem; }
+  .card p { color: var(--ink-soft); font-size: .95rem; }
+  .card ul { list-style: none; color: var(--ink-soft); font-size: .93rem; margin-top: 4px; }
+  .card li::before { content: "✓ "; color: var(--brand); font-weight: 700; }
+  .card li { margin: 4px 0; }
+
+  /* Who it's for */
+  .audience { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .aud {
+    border-left: 4px solid var(--gold); background: var(--paper);
+    padding: 18px 20px; border-radius: 8px; font-size: .97rem;
   }
-  .tabs span.active { color: var(--text); border-top: 1px solid var(--text); margin-top: -15px; padding-top: 14px; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
+  .aud strong { display: block; margin-bottom: 4px; }
+
+  /* Alerts (topics from the posts) */
+  .alerts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .alert {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
   }
-  .post {
-    position: relative;
-    aspect-ratio: 1 / 1;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    text-decoration: none;
-    transition: transform .15s ease, box-shadow .15s ease;
+  .alert .tag {
+    display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--gold-ink); margin-bottom: 8px;
   }
-  .post:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
-  .post .date { font-size: .72rem; color: var(--muted); }
-  .post .text {
-    font-size: .92rem;
-    font-weight: 500;
-    display: -webkit-box;
-    -webkit-line-clamp: 6;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .alert h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .alert p { color: var(--ink-soft); font-size: .93rem; }
+
+  /* Process */
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .step { position: relative; padding-top: 52px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--brand); color: var(--white); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
   }
-  .post .meta {
-    font-size: .8rem;
-    color: var(--muted);
-    display: flex; gap: 12px; flex-wrap: wrap;
+  .step h3 { font-size: 1.02rem; margin-bottom: 6px; }
+  .step p { color: var(--ink-soft); font-size: .94rem; }
+
+  /* Contact */
+  .contact {
+    background: var(--brand); color: var(--white); border-radius: 18px;
+    padding: 52px 40px; text-align: center;
   }
-  .post.untitled .text { color: var(--muted); font-style: italic; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: .8rem;
-    padding: 30px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--card);
+  .contact h2 { color: var(--white); }
+  .contact p { opacity: .92; max-width: 56ch; margin: 0 auto 26px; }
+  .contact .btn { background: var(--white); color: var(--brand); border-color: var(--white); }
+  .contact .btn:hover { background: #eef5f4; }
+
+  footer { padding: 34px 0; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+  footer a { color: var(--brand); display: inline-block; padding: 12px 8px; }
+
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .nav-links a:not(.btn) { display: none; }
+    .hero { padding: 56px 0 52px; }
+    section { padding: 56px 0; }
+    .contact { padding: 40px 24px; }
   }
-  @media (max-width: 720px) {
-    .profile { grid-template-columns: 1fr; text-align: center; gap: 20px; }
-    .avatar { margin: 0 auto; width: 96px; height: 96px; font-size: 2rem; }
-    .username-row { justify-content: center; }
-    .stats { justify-content: center; }
-    .services { justify-content: center; }
-    .tabs { gap: 24px; }
-    .grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
-    .nav-links { display: none; }
-    .btn, .cta { min-height: 44px; display: inline-flex; align-items: center; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <nav class="nav">
-    <div class="logo">@ellenbarbosaschunemann</div>
-    <div class="nav-links">
-      <a href="#sobre">Sobre</a>
-      <a href="#posts">Posts</a>
-      <a href="#contato">Contato</a>
-    </div>
-  </nav>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio">Ellen Barbosa Schunemann<small>Contabilidade · Osasco-SP</small></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#alertas">Atenção</a>
+      <a href="#como">Como funciona</a>
+      <a class="btn" href="#contato" style="min-height:44px;padding:0 16px;">Falar comigo</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <section class="profile" id="sobre">
-    <div class="avatar" role="img" aria-label="Foto de perfil">EB</div>
-    <div>
-      <div class="username-row">
-        <h1 class="username">ellenbarbosaschunemann</h1>
-        <a class="btn primary" href="https://www.instagram.com/ellenbarbosaschunemann/" target="_blank" rel="noopener">Seguir</a>
-        <a class="btn" href="#contato">Mensagem</a>
+<main id="inicio">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Contabilidade para MEI, ME e CLT</span>
+      <h1>Sua contabilidade traduzida em decisões simples</h1>
+      <p class="lead">
+        Abro, organizo e acompanho o seu MEI ou microempresa, faço os cálculos trabalhistas
+        e cuido da sua declaração do imposto de renda. Sem jargão, com prazos sob controle.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#contato">Quero conversar</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
       </div>
-      <div class="stats">
-        <span><b>92</b> seguidores</span>
-        <span><b>182</b> seguindo</span>
+      <p class="hero-note">Atendimento a distância e presencial em Osasco-SP e região.</p>
+    </div>
+  </div>
+
+  <section id="servicos" class="alt">
+    <div class="wrap">
+      <h2>O que eu faço por você</h2>
+      <p class="sub">Três frentes, uma mesma preocupação: você não ser pego de surpresa pelo fisco nem pela Justiça do Trabalho.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🧾</div>
+          <h3>MEI e ME</h3>
+          <p>Contabilidade mensal e acompanhamento fiscal para quem tem CNPJ.</p>
+          <ul>
+            <li>Abertura e enquadramento do regime</li>
+            <li>Controle do limite de faturamento</li>
+            <li>Guias e obrigações em dia</li>
+            <li>Orientação sobre desenquadramento</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚖️</div>
+          <h3>Cálculos trabalhistas</h3>
+          <p>Para quem é CLT ou para empresas que têm funcionários.</p>
+          <ul>
+            <li>Rescisões e verbas devidas</li>
+            <li>Férias, 13º e horas extras</li>
+            <li>Simulação de mudanças na jornada</li>
+            <li>Conferência de cálculos recebidos</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">📑</div>
+          <h3>Imposto de renda</h3>
+          <p>Declaração de pessoa física organizada, sem erro e sem caixa de surpresa.</p>
+          <ul>
+            <li>Levantamento de rendimentos e deduções</li>
+            <li>Conferência de informes e bens</li>
+            <li>Revisão antes do envio</li>
+            <li>Orientação sobre restituição e malha</li>
+          </ul>
+        </article>
       </div>
-      <div class="bio-name">Ellen Barbosa Schunemann</div>
-      <div class="bio">✨ Traduzindo a contabilidade para MEI e ME ✨
-Para você CLT: cálculos trabalhistas e declaração do imposto de renda ✨</div>
-      <div class="bio-location">📍 Osasco-SP</div>
-      <div class="services">
-        <span class="tag">Contabilidade MEI</span>
-        <span class="tag">Contabilidade ME</span>
-        <span class="tag">Cálculos trabalhistas</span>
-        <span class="tag">Imposto de Renda</span>
-      </div>
-      <a class="cta" href="#contato">Fale comigo</a>
     </div>
   </section>
 
-  <div class="tabs">
-    <span class="active" id="posts">Publicações</span>
-  </div>
-
-  <section class="grid">
-    <a class="post untitled" href="https://instagram.com/p/DfAskidzJt0" target="_blank" rel="noopener">
-      <span class="date">27 out 2026</span>
-      <span class="text">Publicação sem legenda</span>
-      <span class="meta">♥ 18 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/De95IQ3zWnB" target="_blank" rel="noopener">
-      <span class="date">26 out 2026</span>
-      <span class="text">🚨 FIM DA ESCALA 6X1: A sua empresa está pronta para as mudanças de 15 de dezembro?</span>
-      <span class="meta">♥ 5 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DdRviqZT1c1" target="_blank" rel="noopener">
-      <span class="date">14 set 2026</span>
-      <span class="text">Quer fugir da receita federal? Chama no direct ou acesse a bio!!!</span>
-      <span class="meta">♥ 11 · 💬 3 · 👁 326</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/Dbou4CltNny" target="_blank" rel="noopener">
-      <span class="date">04 ago 2026</span>
-      <span class="text">Você sabia que nem todo negócio pode ser MEI? 🤔 Entenda o porquê e evite dores de cabeça com a Receita Federal!</span>
-      <span class="meta">♥ 2 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DblUc2Czn47" target="_blank" rel="noopener">
-      <span class="date">03 ago 2026</span>
-      <span class="text">🚧 CUIDADO COM O LIMITE DO MEI! Seu faturamento está encostando no teto anual de R$ 81 mil?</span>
-      <span class="meta">♥ 1 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DbjDFPMT9m9" target="_blank" rel="noopener">
-      <span class="date">02 ago 2026</span>
-      <span class="text">🚨 ALERTA MEI: O faturamento no seu CPF pode te desenquadrar!</span>
-      <span class="meta">♥ 2 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DbLUmQnuxI8" target="_blank" rel="noopener">
-      <span class="date">24 jul 2026</span>
-      <span class="text">A complexidade tributária no Brasil é um labirinto para a sua empresa? 🤯</span>
-      <span class="meta">♥ 2 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DaIR0W2ztPS" target="_blank" rel="noopener">
-      <span class="date">28 jun 2026</span>
-      <span class="text">Fonoaudióloga, você sabia que não pode abrir um CNPJ como MEI? 🚫🗣️</span>
-      <span class="meta">♥ 3 · 💬 2</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DZvfR2-GAl4" target="_blank" rel="noopener">
-      <span class="date">18 jun 2026</span>
-      <span class="text">Evento do Sieg Tour Brasil! Aprofundando os conhecimentos em reforma tributária.</span>
-      <span class="meta">♥ 4 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DZup6qszXrd" target="_blank" rel="noopener">
-      <span class="date">18 jun 2026</span>
-      <span class="text">Pensando em abrir um negócio? O mercado de Itens para Casa e Decoração é um dos mais fortes do varejo! 🏡✨</span>
-      <span class="meta">♥ 4 · 💬 0</span>
-    </a>
-    <a class="post" href="https://instagram.com/p/DZqpcMnt-HQ" target="_blank" rel="noopener">
-      <span class="date">17 jun 2026</span>
-      <span class="text">Você tem ou sonha em abrir um Pet Shop? Escolher o regime tributário é a primeira decisão. 🐶🐱💼</span>
-      <span class="meta">♥ 2 · 💬 0</span>
-    </a>
-    <a class="post untitled" href="https://instagram.com/p/DY5TKM-Ta-4" target="_blank" rel="noopener">
-      <span class="date">28 mai 2026</span>
-      <span class="text">Publicação sem legenda</span>
-      <span class="meta">♥ 4 · 💬 0</span>
-    </a>
+  <section id="para-quem">
+    <div class="wrap">
+      <h2>Para quem é este atendimento</h2>
+      <p class="sub">Se você se reconhece em um dos perfis abaixo, provavelmente posso ajudar.</p>
+      <div class="audience">
+        <div class="aud"><strong>Quer abrir um MEI</strong>Antes de abrir, confirmo se a sua atividade pode ser MEI.</div>
+        <div class="aud"><strong>Tem um MEI ou ME</strong>Cuido do dia a dia fiscal e das guias.</div>
+        <div class="aud"><strong>Está pensando em abrir negócio</strong>Escolho o regime tributário com você antes do primeiro erro.</div>
+        <div class="aud"><strong>É CLT e não entende o contracheque</strong>Explico e calculo o que você tem direito a receber.</div>
+        <div class="aud"><strong>Precisa declarar o IR</strong>Organizo tudo e revisão antes do envio.</div>
+        <div class="aud"><strong>Profissional regulamentado</strong>Fonoaudiólogos, por exemplo, não podem ser MEI. Vejo o melhor caminho para o seu caso.</div>
+      </div>
+    </div>
   </section>
+
+  <section id="alertas" class="alt">
+    <div class="wrap">
+      <h2>Pontos que merecem atenção agora</h2>
+      <p class="sub">Temas que costumo tratar com clientes. Cada caso é um caso, então o ideal é conferir com a sua situação.</p>
+      <div class="alerts">
+        <article class="alert">
+          <span class="tag">MEI</span>
+          <h3>Limite anual de faturamento</h3>
+          <p>O teto do MEI é de R$ 81 mil por ano. Quem chega perto precisa planejar antes de ultrapassar.</p>
+        </article>
+        <article class="alert">
+          <span class="tag">MEI</span>
+          <h3>Faturamento no CPF</h3>
+          <p>Receitas recebidas na pessoa física também podem desenquadrar o MEI. Não é só o CNPJ que conta.</p>
+        </article>
+        <article class="alert">
+          <span class="tag">Trabalhista</span>
+          <h3>Mudança na escala 6x1</h3>
+          <p>Empresas precisam avaliar o impacto das novas regras de jornada. Vale revisar antes da data de vigência.</p>
+        </article>
+        <article class="alert">
+          <span class="tag">Tributário</span>
+          <h3>Reforma tributária</h3>
+          <p>Mudanças de regras e de alíquotas pedem atenção às decisões de regime e de preço do seu negócio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <p class="sub">Simples e direto, do primeiro contato ao acompanhamento.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Conversa inicial</h3>
+          <p>Você me conta sua situação. Respondo se eu posso ajudar e qual serviço faz sentido.</p>
+        </div>
+        <div class="step">
+          <h3>Diagnóstico</h3>
+          <p>Analiso documentos e prazos e aponto o que precisa de atenção imediata.</p>
+        </div>
+        <div class="step">
+          <h3>Execução</h3>
+          <p>Faço os cálculos, as guias ou a declaração, com revisão antes de qualquer envio.</p>
+        </div>
+        <div class="step">
+          <h3>Acompanhamento</h3>
+          <p>Sigo com você nos próximos meses, para o imposto e as obrigações não ficarem para depois.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:0;">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Vamos conversar sobre a sua situação?</h2>
+        <p>Me chama no Instagram ou pelo direct. Responda com o seu caso (MEI, ME, CLT ou IR) e eu te digo o próximo passo.</p>
+        <a class="btn" href="https://www.instagram.com/ellenbarbosaschunemann/" target="_blank" rel="noopener">Chamar no Instagram</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer id="contato">
-  <p>Ellen Barbosa Schunemann · Contabilidade MEI/ME · Osasco-SP</p>
-  <p style="margin-top:6px;">
-    <a href="https://www.instagram.com/ellenbarbosaschunemann/" target="_blank" rel="noopener" style="color:var(--accent);">Instagram</a>
-  </p>
+<footer>
+  <div class="wrap">
+    <p>Ellen Barbosa Schunemann · Contabilidade para MEI, ME e CLT · Osasco-SP</p>
+    <p style="margin-top:6px;">
+      <a href="https://www.instagram.com/ellenbarbosaschunemann/" target="_blank" rel="noopener">@ellenbarbosaschunemann</a>
+    </p>
+  </div>
 </footer>
 
 </body>
