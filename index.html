@@ -7,15 +7,15 @@
 <meta name="description" content="Contabilidade para MEI e ME, cálculos trabalhistas e declaração do imposto de renda. Atendimento em Osasco-SP.">
 <style>
   :root {
-    --ink: #1d2433;
-    --ink-soft: #4a5468;
-    --paper: #f7f5f0;
-    --white: #ffffff;
-    --brand: #1f5f5b;
-    --brand-dark: #164744;
-    --gold: #c9913d;
-    --gold-ink: #8a5a14; /* dourado para texto: 5.3:1+ sobre paper e branco (AA) */
-    --line: #e3e0d7;
+    --ink: #e8c46e;        /* dourado: texto principal */
+    --ink-soft: #d2b27a;   /* dourado mais suave: texto secundário */
+    --paper: #0b1f3a;      /* azul escuro: fundo */
+    --white: #132c4f;      /* superfície dos cards */
+    --brand: #d4a84b;      /* dourado: botões e destaques */
+    --brand-dark: #e8c46e;
+    --gold: #d4a84b;
+    --gold-ink: #e8c46e;
+    --line: #24406a;
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +33,7 @@
   /* Header */
   header {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(247,245,240,.92);
+    background: rgba(11,31,58,.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
@@ -43,19 +43,19 @@
   .nav-links { display: flex; gap: 26px; font-size: .95rem; }
   .nav-links a { text-decoration: none; color: var(--ink-soft); }
   .nav-links a:hover { color: var(--brand); }
-  .nav-links a.btn, .nav-links a.btn:hover { color: var(--white); }
+  .nav-links a.btn, .nav-links a.btn:hover { color: var(--paper); }
 
   /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 46px; padding: 0 22px; border-radius: 10px;
     font-weight: 600; font-size: .98rem; text-decoration: none;
-    border: 2px solid var(--brand); background: var(--brand); color: var(--white);
+    border: 2px solid var(--brand); background: var(--brand); color: var(--paper);
     transition: background .2s, transform .2s;
   }
   .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
   .btn.ghost { background: transparent; color: var(--brand); }
-  .btn.ghost:hover { background: var(--brand); color: var(--white); }
+  .btn.ghost:hover { background: var(--brand); color: var(--paper); }
 
   /* Hero */
   .hero { padding: 84px 0 72px; }
@@ -83,7 +83,7 @@
     padding: 28px 26px; display: flex; flex-direction: column; gap: 10px;
   }
   .card .icon {
-    width: 44px; height: 44px; border-radius: 12px; background: #e6f0ef; color: var(--brand);
+    width: 44px; height: 44px; border-radius: 12px; background: #1d3a64; color: var(--brand);
     display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 6px;
   }
   .card h3 { font-size: 1.1rem; }
@@ -118,7 +118,7 @@
   .step::before {
     counter-increment: step; content: counter(step);
     position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 50%;
-    background: var(--brand); color: var(--white); font-weight: 700;
+    background: var(--brand); color: var(--paper); font-weight: 700;
     display: flex; align-items: center; justify-content: center;
   }
   .step h3 { font-size: 1.02rem; margin-bottom: 6px; }
@@ -126,13 +126,13 @@
 
   /* Contact */
   .contact {
-    background: var(--brand); color: var(--white); border-radius: 18px;
+    background: var(--white); color: var(--ink); border: 1px solid var(--brand); border-radius: 18px;
     padding: 52px 40px; text-align: center;
   }
-  .contact h2 { color: var(--white); }
+  .contact h2 { color: var(--ink); }
   .contact p { opacity: .92; max-width: 56ch; margin: 0 auto 26px; }
-  .contact .btn { background: var(--white); color: var(--brand); border-color: var(--white); }
-  .contact .btn:hover { background: #eef5f4; }
+  .contact .btn { background: var(--brand); color: var(--paper); border-color: var(--brand); }
+  .contact .btn:hover { background: var(--brand-dark); }
 
   footer { padding: 34px 0; color: var(--ink-soft); font-size: .88rem; text-align: center; }
   footer a { color: var(--brand); display: inline-block; padding: 12px 8px; }
